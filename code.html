@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MUFOMETRO 2026 | EL TERMO-DOME</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#00344b",
+              "on-primary-container": "#015a00",
+              "background": "#0e0e0e",
+              "on-background": "#ffffff",
+              "surface-tint": "#9fff88",
+              "primary-fixed": "#00fd00",
+              "secondary": "#2dbcfe",
+              "on-error": "#450900",
+              "tertiary-dim": "#eb0000",
+              "tertiary-container": "#fe0000",
+              "surface-variant": "#262626",
+              "on-primary-fixed-variant": "#026500",
+              "on-tertiary": "#4a0000",
+              "inverse-surface": "#f9f9f9",
+              "on-error-container": "#ffd2c8",
+              "surface-container-high": "#1f1f1f",
+              "on-surface-variant": "#ababab",
+              "on-primary-fixed": "#014500",
+              "tertiary-fixed-dim": "#ff7c69",
+              "surface-container-lowest": "#000000",
+              "on-surface": "#ffffff",
+              "secondary-container": "#00658d",
+              "surface-container": "#191919",
+              "primary": "#9fff88",
+              "surface-bright": "#2c2c2c",
+              "surface-container-low": "#131313",
+              "outline": "#757575",
+              "inverse-on-surface": "#555555",
+              "tertiary": "#ff725e",
+              "on-secondary-fixed": "#003851",
+              "error-dim": "#d53d18",
+              "primary-fixed-dim": "#01ed00",
+              "outline-variant": "#484848",
+              "error": "#ff7351",
+              "primary-container": "#00fd00",
+              "on-secondary-fixed-variant": "#005779",
+              "on-tertiary-fixed-variant": "#7a0100",
+              "on-secondary-container": "#f2f8ff",
+              "error-container": "#b92902",
+              "on-primary": "#026400",
+              "inverse-primary": "#026f00",
+              "secondary-fixed-dim": "#7acdff",
+              "secondary-fixed": "#9fd9ff",
+              "on-tertiary-container": "#000000",
+              "surface": "#0e0e0e",
+              "on-tertiary-fixed": "#3a0000",
+              "surface-dim": "#0e0e0e",
+              "tertiary-fixed": "#ff9382",
+              "primary-dim": "#01ed00",
+              "secondary-dim": "#02aeef",
+              "surface-container-highest": "#262626"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Manrope"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neon-glow-primary { text-shadow: 0 0 10px #9fff88; }
+        .neon-glow-secondary { text-shadow: 0 0 10px #2dbcfe; }
+        .neon-glow-tertiary { text-shadow: 0 0 10px #ff725e; }
+        .bg-grid {
+            background-image: linear-gradient(to right, #191919 1px, transparent 1px),
+                              linear-gradient(to bottom, #191919 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .clip-slant {
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+        }
+        @keyframes vuvuzela-scroll {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+        .animate-vuvuzela {
+            animation: vuvuzela-scroll 15s linear infinite;
+        }
+        @keyframes pulse-red {
+            0%, 100% { background-color: #fe0000; }
+            50% { background-color: #000000; }
+        }
+        .animate-alert {
+            animation: pulse-red 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-black min-h-screen overflow-x-hidden bg-grid">
+<!-- TOP APP BAR -->
+<header class="bg-[#0e0e0e] text-[#9fff88] docked full-width top-0 z-50 border-b-4 border-[#9fff88] shadow-[0_10px_30px_-15px_rgba(159,255,136,0.3)] sticky">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+<h1 class="text-3xl font-black italic text-[#9fff88] drop-shadow-[0_0_10px_#9fff88] font-['Space_Grotesk'] uppercase tracking-tighter">EL TERMO-DOME</h1>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-['Space_Grotesk'] font-black uppercase tracking-tighter text-sm">2,1M GOLES</span>
+<span class="text-[10px] font-bold opacity-70">ANULADOS HOY</span>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto px-4 pt-8 pb-32 space-y-12">
+<!-- HERO SECTION -->
+<section class="relative">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/20 blur-[80px] rounded-full"></div>
+<h2 class="font-headline font-black text-6xl leading-[0.9] tracking-tighter uppercase mb-2 italic">
+                MUFOMETRO <span class="text-secondary neon-glow-secondary">2026</span>
+</h2>
+<p class="font-headline font-bold text-lg text-outline-variant uppercase tracking-wide leading-tight border-l-4 border-primary pl-4">
+                Determina si mirás el Mundial en HD o desde una cueva
+            </p>
+</section>
+<!-- SCANNER SECTION: SENTENCIA DE VIDA -->
+<section class="bg-surface-container p-6 relative overflow-hidden border-r-8 border-secondary">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline font-black text-2xl uppercase italic leading-none">SENTENCIA DE VIDA</h3>
+<span class="material-symbols-outlined text-secondary animate-pulse">radar</span>
+</div>
+<div class="space-y-6">
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-b-2 border-outline-variant focus:border-secondary text-on-surface p-4 font-headline font-bold uppercase tracking-widest outline-none transition-all placeholder:text-outline-variant/50" placeholder="Tu nombre (o el del culpable)..." type="text"/>
+<div class="absolute bottom-0 left-0 w-0 h-[2px] bg-secondary group-focus-within:w-full transition-all duration-500"></div>
+</div>
+<button class="w-full bg-primary hover:bg-secondary text-black font-headline font-black text-xl py-5 px-4 shadow-[4px_4px_0px_#026500] active:translate-y-1 active:shadow-none transition-all uppercase italic clip-slant">
+                    ANALIZAR MISTICISMO
+                </button>
+<!-- Radial Loader (Hidden by default logic) -->
+<div class="flex flex-col items-center justify-center py-4 space-y-3 opacity-20 grayscale">
+<div class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+<span class="font-headline font-bold text-[10px] uppercase tracking-widest text-primary animate-pulse">Verificando Factor Kiricocho...</span>
+</div>
+</div>
+</section>
+<!-- RESULT VIEW: EL PACTO ES AZAROSO -->
+<section class="relative bg-surface-container-high border-2 border-tertiary/30 p-8 text-center space-y-4">
+<div class="absolute top-0 right-0 p-2 bg-tertiary-container text-black font-headline font-black text-[10px] uppercase tracking-tighter">
+                KIRICOCHO CONFIRMADO
+            </div>
+<h3 class="font-headline font-bold text-outline-variant text-sm uppercase tracking-[0.2em]">EL PACTO ES AZAROSO</h3>
+<div class="flex flex-col items-center">
+<div class="text-[120px] font-headline font-black leading-none text-tertiary drop-shadow-[0_0_20px_rgba(255,114,94,0.5)] italic">
+                    88<span class="text-4xl -ml-4">%</span>
+</div>
+<div class="bg-tertiary text-on-tertiary font-headline font-black px-6 py-2 text-xl skew-x-[-12deg] mt-[-20px] shadow-xl">
+                    NIVEL: MUFA GALÁCTICA
+                </div>
+</div>
+<p class="text-sm font-medium text-on-surface-variant max-w-[250px] mx-auto pt-4 italic">
+                "Si pones un pie en el estadio, la pelota se desinfla instantáneamente."
+            </p>
+</section>
+<!-- SQUAD CHECK: EL REJUNTE SALADO -->
+<section class="space-y-4">
+<div class="flex justify-between items-end px-2">
+<h3 class="font-headline font-black text-2xl uppercase italic">EL REJUNTE SALADO</h3>
+<span class="text-[10px] font-bold text-secondary uppercase bg-secondary/10 px-2 py-1">4/11 JUGADORES</span>
+</div>
+<button class="w-full border-2 border-primary text-primary font-headline font-black py-4 uppercase hover:bg-primary hover:text-black transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">group_add</span>
+                SUMAR MI % AL GRUPO
+            </button>
+<!-- ALERT BANNER -->
+<div class="bg-tertiary-container text-black font-headline font-black py-3 px-4 flex items-center gap-3 animate-alert overflow-hidden">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="whitespace-nowrap font-black uppercase text-sm">
+                    🚨 ATENCIÓN: ESTE REJUNTE ES PELIGROSO 🚨
+                </div>
+</div>
+<!-- PLAYER LIST -->
+<div class="space-y-3">
+<!-- Card 1 -->
+<div class="bg-surface-container flex items-center gap-4 p-4 border-l-4 border-primary">
+<div class="w-12 h-12 flex items-center justify-center bg-background font-headline font-black text-primary border border-primary/20">
+                        12%
+                    </div>
+<div class="flex-1">
+<div class="font-headline font-bold uppercase leading-tight">El Cholo</div>
+<div class="text-[10px] text-outline-variant font-bold uppercase">Estado: Amuleto</div>
+</div>
+<span class="material-symbols-outlined text-primary">verified</span>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container flex items-center gap-4 p-4 border-l-4 border-tertiary">
+<div class="w-12 h-12 flex items-center justify-center bg-background font-headline font-black text-tertiary border border-tertiary/20">
+                        94%
+                    </div>
+<div class="flex-1">
+<div class="font-headline font-bold uppercase leading-tight">Tío Salado</div>
+<div class="text-[10px] text-outline-variant font-bold uppercase">Estado: Destructor de Mundos</div>
+</div>
+<span class="material-symbols-outlined text-tertiary">skull</span>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container flex items-center gap-4 p-4 border-l-4 border-secondary">
+<div class="w-12 h-12 flex items-center justify-center bg-background font-headline font-black text-secondary border border-secondary/20">
+                        45%
+                    </div>
+<div class="flex-1">
+<div class="font-headline font-bold uppercase leading-tight">Lucas (Cábala)</div>
+<div class="text-[10px] text-outline-variant font-bold uppercase">Estado: Neutral</div>
+</div>
+<span class="material-symbols-outlined text-secondary">balance</span>
+</div>
+</div>
+<!-- PROMEDIO BADGE -->
+<div class="bg-secondary p-4 flex justify-between items-center shadow-[8px_8px_0px_#003851]">
+<span class="font-headline font-black text-on-secondary uppercase italic">PROMEDIO MUFA GRUPAL</span>
+<span class="font-headline font-black text-3xl text-on-secondary">72%</span>
+</div>
+</section>
+<!-- VIRAL TOOLS -->
+<section class="grid grid-cols-2 gap-4">
+<button class="bg-surface-container-highest border-2 border-secondary p-6 flex flex-col items-center gap-3 text-secondary hover:bg-secondary hover:text-black transition-all">
+<span class="material-symbols-outlined text-3xl">share</span>
+<span class="font-headline font-black text-[10px] uppercase tracking-widest text-center">COMPARTIR MI SENTENCIA</span>
+</button>
+<button class="bg-surface-container-highest border-2 border-primary p-6 flex flex-col items-center gap-3 text-primary hover:bg-primary hover:text-black transition-all relative overflow-hidden group">
+<span class="material-symbols-outlined text-3xl">magic_button</span>
+<span class="font-headline font-black text-[10px] uppercase tracking-widest text-center">ANULAR MUFA GENERAL</span>
+<!-- Easter Egg Hint -->
+<div class="absolute -bottom-1 group-hover:bottom-1 transition-all opacity-0 group-hover:opacity-100">
+<span class="text-[8px] font-bold uppercase">Confetti &amp; Vuvuzelas</span>
+</div>
+</button>
+</section>
+<!-- AD / VUVUZELA MARQUEE -->
+<div class="bg-tertiary py-2 border-y-2 border-black overflow-hidden whitespace-nowrap">
+<div class="animate-vuvuzela inline-block font-headline font-black text-on-tertiary uppercase text-sm tracking-widest">
+                VUVUZELA ALERT: SI LEES ESTO SOS CAMPEÓN DEL MUNDO — ANULANDO MUFA EN TIEMPO REAL — COMPRÁ TU TERMOLAND PASS AHORA —
+            </div>
+</div>
+</main>
+<!-- BOTTOM NAV BAR -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe px-4 bg-[#000000]/80 backdrop-blur-xl border-t-4 border-[#2dbcfe] shadow-[0_-10px_40px_rgba(45,188,254,0.2)] z-50">
+<!-- Radar (Active) -->
+<a class="flex flex-col items-center justify-center bg-[#9fff88] text-black p-3 scale-110 animate-pulse" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">radar</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">SCAN</span>
+</a>
+<!-- Groups -->
+<a class="flex flex-col items-center justify-center text-[#484848] p-3 hover:text-[#2dbcfe] transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">REJUNTE</span>
+</a>
+<!-- Share -->
+<a class="flex flex-col items-center justify-center text-[#484848] p-3 hover:text-[#2dbcfe] transition-colors" href="#">
+<span class="material-symbols-outlined">share</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">VIRAL</span>
+</a>
+<!-- Campaign -->
+<a class="flex flex-col items-center justify-center text-[#484848] p-3 hover:text-[#2dbcfe] transition-colors" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">AVISOS</span>
+</a>
+</nav>
+</body></html>

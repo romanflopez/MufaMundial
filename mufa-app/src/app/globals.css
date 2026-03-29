@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0e0e0e;
+  color: #ffffff;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: #9fff88;
+  color: #000000;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.neon-glow-primary {
+  text-shadow: 0 0 10px #9fff88;
+}
+.neon-glow-secondary {
+  text-shadow: 0 0 10px #2dbcfe;
+}
+.neon-glow-tertiary {
+  text-shadow: 0 0 10px #ff725e;
+}
+
+.bg-grid {
+  background-image: linear-gradient(to right, #191919 1px, transparent 1px),
+    linear-gradient(to bottom, #191919 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.clip-slant {
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+}
+
+@keyframes vuvuzela-scroll {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-vuvuzela {
+  animation: vuvuzela-scroll 15s linear infinite;
+}
+
+@keyframes pulse-red {
+  0%,
+  100% {
+    background-color: #fe0000;
+  }
+  50% {
+    background-color: #000000;
+  }
+}
+
+.animate-alert {
+  animation: pulse-red 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes neon-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-neon-flicker {
+  animation: neon-flicker 2s ease-in-out infinite;
+}
