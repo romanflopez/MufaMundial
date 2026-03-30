@@ -35,6 +35,13 @@ const CATEGORIAS = [
       '"Con vos en el asado, ni el VAR nos frena."',
       '"Tu presencia vale más que un penal a favor."',
       '"Cuando naciste llovieron copas del mundo."',
+      '"Te sentás y la pelota entra sola."',
+      '"Tu camiseta debería estar en el museo de la AFA."',
+      '"Scaloni te quiere en el banco de suplentes espiritual."',
+      '"Cada vez que respirás, Messi hace un gol."',
+      '"Sos el sahumerio humano de la Selección."',
+      '"Con vos cerca, hasta Higuaín la embocaba."',
+      '"Tu DNI debería decir profesión: cábala nacional."',
     ],
     colorHex: "#75aadb",
     bgColor: "bg-[#75aadb]",
@@ -51,6 +58,14 @@ const CATEGORIAS = [
       '"Podés ir al asado, pero no toques la parrilla."',
       '"Sos como el banco de suplentes: presente pero irrelevante."',
       '"El cosmos te tiene en visto."',
+      '"Podés mirar el partido, pero cerrá el orto."',
+      '"Tu energía es tan neutra que ni el WiFi te detecta."',
+      '"Ni cábala ni mufa: sos el empate del misticismo."',
+      '"Sos el 0-0 de las supersticiones."',
+      '"Si no venís al asado nadie se entera."',
+      '"Tu aporte es como el del arquero suplente: estás por las dudas."',
+      '"Sos el VAR del grupo: nadie te pidió pero ahí estás."',
+      '"Tu presencia en el asado no mueve la aguja."',
     ],
     colorHex: "#d4af37",
     bgColor: "bg-[#d4af37]",
@@ -67,6 +82,13 @@ const CATEGORIAS = [
       '"No es casualidad que se corten los penales cuando mirás."',
       '"La última vez que gritaste un gol, lo anularon."',
       '"Alejate del televisor, por las dudas."',
+      '"Cuando decís \'esta la ganamos\', automáticamente la perdemos."',
+      '"Tu comentario de medio tiempo nos costó 3 goles."',
+      '"La tele cambia de canal sola cuando te acercás."',
+      '"Tu cábala negativa tiene más kilómetros que Messi."',
+      '"El grupo de amigos ya armó otro chat sin vos."',
+      '"Cada vez que mandás un audio se lesiona un titular."',
+      '"Deberías ver los partidos en diferido, por seguridad nacional."',
     ],
     colorHex: "#9fff88",
     bgColor: "bg-primary",
@@ -83,6 +105,15 @@ const CATEGORIAS = [
       '"Tenés más mufa que final con lluvia y cancha embarrada."',
       '"Ni Maradona desde el cielo te puede salvar."',
       '"Si decís Argentina campeón, directamente nos eliminan."',
+      '"Tu presencia es un peligro para la seguridad nacional."',
+      '"FIFA debería prohibirte mirar partidos."',
+      '"Sos tan mufa que el mate se te lava solo."',
+      '"Cuando naciste, Argentina perdió un amistoso."',
+      '"Tu mufa tiene alcance intercontinental."',
+      '"Deberías irte del país en fecha de eliminatorias."',
+      '"Con solo leer tu nombre, la pelota se pincha."',
+      '"Si te ponés la camiseta, se descose sola."',
+      '"Tu mufa es patrimonio cultural de la humanidad."',
     ],
     colorHex: "#ff725e",
     bgColor: "bg-tertiary",
@@ -111,7 +142,6 @@ export default function MufometroPage() {
   const [nombre, setNombre] = useState("");
   const [fraseCarga, setFraseCarga] = useState(FRASES_CARGA[0]);
   const [porcentaje, setPorcentaje] = useState(0);
-  const [fraseResultado, setFraseResultado] = useState("");
   const [squad, setSquad] = useState<SquadMember[]>([]);
   const [promedioGrupal, setPromedioGrupal] = useState(0);
   const [shareToast, setShareToast] = useState(false);
@@ -171,11 +201,7 @@ export default function MufometroPage() {
     setTimeout(() => {
       clearInterval(phraseInterval);
       const result = Math.floor(Math.random() * 101);
-      const resCat = getCategoria(result);
-      const randomFrase =
-        resCat.frases[Math.floor(Math.random() * resCat.frases.length)];
       setPorcentaje(result);
-      setFraseResultado(randomFrase);
       setScreen("result");
 
       if (result <= 30) fireConfetti();
@@ -222,8 +248,8 @@ export default function MufometroPage() {
 
       if (!blob) return;
 
-      const file = new File([blob], "mi-mufa-2026.png", { type: "image/png" });
-      const shareText = `🚨 RESULTADO OFICIAL 🚨\nSoy ${cat.nombre} con ${porcentaje}% de mufa. ¡Anulando mufa para el 2026! 🇦🇷🏆\nMedite acá: ${window.location.href}`;
+      const file = new File([blob], "mufascan-resultado.png", { type: "image/png" });
+      const shareText = `🚨 RESULTADO OFICIAL 🚨\nSoy ${cat.nombre} con ${porcentaje}% de mufa.\n🔍 Escaneate en MUFASCAN: ${window.location.href}`;
 
       if (navigator.share && navigator.canShare?.({ files: [file] })) {
         await navigator.share({
@@ -234,7 +260,7 @@ export default function MufometroPage() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "mi-mufa-2026.png";
+        a.download = "mufascan-resultado.png";
         a.click();
         URL.revokeObjectURL(url);
         setShareToast(true);
@@ -507,21 +533,11 @@ export default function MufometroPage() {
                   {cat.nombre}
                 </motion.div>
 
-                {/* Phrase */}
-                <motion.p
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.6 }}
-                  className="text-sm font-medium text-on-surface-variant max-w-[280px] mx-auto pt-3 italic"
-                >
-                  {fraseResultado}
-                </motion.p>
-
                 {/* Name */}
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.7 }}
+                  transition={{ delay: 0.6 }}
                   className="pt-3 pb-1"
                 >
                   <span className="font-headline font-bold text-outline-variant text-xs uppercase tracking-widest">
@@ -536,15 +552,21 @@ export default function MufometroPage() {
                 </motion.div>
 
                 {/* Watermark */}
-                <div className="flex items-center justify-center gap-2 pt-2 opacity-40">
-                  <span
-                    className="material-symbols-outlined text-sm"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    sports_soccer
-                  </span>
-                  <span className="font-headline font-bold text-[9px] uppercase tracking-widest">
-                    MUFA MUNDIAL 2026
+                <div className="flex items-center justify-center gap-3 pt-4 pb-1 border-t border-outline-variant/20 mt-2">
+                  <div className="flex items-center gap-1.5 opacity-50">
+                    <span
+                      className="material-symbols-outlined text-base text-primary"
+                      style={{ fontVariationSettings: "'FILL' 1" }}
+                    >
+                      radar
+                    </span>
+                    <span className="font-headline font-black text-[11px] uppercase tracking-[0.15em] text-primary">
+                      MUFASCAN
+                    </span>
+                  </div>
+                  <span className="text-outline-variant/30 text-xs">|</span>
+                  <span className="font-headline font-bold text-[9px] uppercase tracking-widest opacity-30">
+                    MUNDIAL 2026
                   </span>
                 </div>
               </div>
