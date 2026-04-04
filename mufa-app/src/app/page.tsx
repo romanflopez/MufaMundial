@@ -5,8 +5,33 @@ import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import html2canvas from "html2canvas-pro";
 
-// ─── TYPES ───────────────────────────────────────────────
-type Screen = "home" | "loading" | "result" | "rejunte";
+import { generateMufaScore, getCategoryFromScore } from "@/lib/mufa-generator";
+import {
+  trackMufaScanStarted,
+  trackMufaResultViewed,
+  trackCardDownloaded,
+  trackShareClicked,
+  trackAnotherScanClicked,
+} from "@/lib/segment-tracking";
+import {
+  shareToWhatsApp,
+  shareToTwitter,
+  shareToInstagram,
+  downloadCardAsImage,
+} from "@/lib/share-utils";
+import { RevealSequence } from "@/components/RevealSequence";
+import { PosterCard } from "@/components/PosterCard";
+
+// ─── NEW TYPES ───────────────────────────────────────
+interface MufaResult {
+  nombre: string;
+  score: number;
+  categoria: string;
+  frase: string;
+  colorHex: string;
+}
+
+type Screen = "home" | "loading" | "reveal" | "result" | "rejunte";
 
 interface SquadMember {
   id: string;
