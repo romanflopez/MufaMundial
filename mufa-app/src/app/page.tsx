@@ -168,10 +168,14 @@ function ResultScreen({
   mufaResult,
   onAnotherScan,
   onRejunte,
+  squadMembers,
+  setSquadMembers,
 }: {
   mufaResult: MufaResult;
   onAnotherScan: () => void;
   onRejunte: () => void;
+  squadMembers: SquadMember[];
+  setSquadMembers: (members: SquadMember[]) => void;
 }) {
   const [format, setFormat] = useState<"9:16" | "1:1">("9:16");
   const [isDownloading, setIsDownloading] = useState(false);
@@ -272,6 +276,26 @@ function ResultScreen({
           >
             INSTAGRAM
           </button>
+
+        {/* ADD TO SQUAD BUTTON */}
+        <button
+          onClick={() => {
+            if (squadMembers.length < 11) {
+              const newMember: SquadMember = {
+                id: crypto.randomUUID(),
+                nombre: mufaResult.nombre,
+                porcentaje: mufaResult.score,
+                categoria: mufaResult.categoria,
+                timestamp: Date.now(),
+              };
+              setSquadMembers([...squadMembers, newMember]);
+            }
+          }}
+          disabled={squadMembers.length >= 11}
+          className="px-6 py-3 bg-[#d4af37] text-black font-bold hover:bg-[#9fff88] transition disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          SUMAR AL GRUPO ({squadMembers.length}/11)
+        </button>
         </div>
 
         {/* NAVIGATION BUTTONS */}
@@ -592,6 +616,8 @@ export default function MufometroPage() {
               setCurrentScreen("home");
             }}
             onRejunte={() => setCurrentScreen("rejunte")}
+            squadMembers={squadMembers}
+            setSquadMembers={setSquadMembers}
           />
         )}
 
