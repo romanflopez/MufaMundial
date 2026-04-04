@@ -61,6 +61,8 @@ const config: Config = {
         "primary-dim": "#01ed00",
         "secondary-dim": "#02aeef",
         "surface-container-highest": "#262626",
+        "category-blue": "#75aadb",
+        "category-gold": "#d4af37",
       },
       fontFamily: {
         headline: ["var(--font-space-grotesk)", "sans-serif"],

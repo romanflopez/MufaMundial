@@ -165,3 +165,34 @@ body {
 .glow-gold {
   filter: drop-shadow(0 0 10px #d4af37);
 }
+
+/* Scan sweep line for home screen */
+@keyframes scan-sweep {
+  0%   { top: -10%; opacity: 0.6; }
+  100% { top: 110%; opacity: 0; }
+}
+.animate-scan-sweep { animation: scan-sweep 2.5s linear infinite; }
+
+/* Radar spin for loading */
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-radar {
+  animation: radar-spin 3s linear infinite;
+  transform-origin: center center;
+}
+
+/* 3D press effect for primary buttons */
+.btn-primary-3d {
+  box-shadow: 0 4px 0 #00650060;
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+.btn-primary-3d:hover  { box-shadow: 0 6px 0 #00650060; transform: translateY(-2px); }
+.btn-primary-3d:active { box-shadow: 0 0px 0 #00650060; transform: translateY(4px); }
+
+/* Ticker clip */
+.ticker-container { overflow: hidden; white-space: nowrap; }
+
+/* Global focus ring - applies to all interactive elements */
+*:focus-visible { outline: 2px solid #2dbcfe; outline-offset: 2px; }

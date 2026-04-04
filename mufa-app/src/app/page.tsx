@@ -454,7 +454,7 @@ export default function MufometroPage() {
 
   // ─── RENDER ────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-background relative">
       {/* HEADER */}
       <header className="sticky top-0 z-40 bg-black border-b border-[#262626]">
         <div className="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
