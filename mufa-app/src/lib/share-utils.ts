@@ -39,8 +39,7 @@ export function shareToInstagram() {
  * Download canvas element as PNG.
  */
 export async function downloadCardAsImage(
-  elementRef: React.RefObject<HTMLDivElement>,
-  format: "9:16" | "1:1"
+  elementRef: React.RefObject<HTMLDivElement>
 ) {
   if (!elementRef.current) return;
 

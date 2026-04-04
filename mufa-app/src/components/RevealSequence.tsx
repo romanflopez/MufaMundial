@@ -33,8 +33,6 @@ const DATA_STATS = [
 
 export function RevealSequence({
   nombre,
-  categoria,
-  score,
   onComplete,
 }: RevealSequenceProps) {
   const [currentCard, setCurrentCard] = useState(0);
@@ -67,7 +65,7 @@ export function RevealSequence({
           <Card1_Analyzing key="card1" nombre={nombre} onClick={handleCardClick} />
         )}
         {currentCard === 1 && (
-          <Card2_Data key="card2" categoria={categoria} onClick={handleCardClick} />
+          <Card2_Data key="card2" onClick={handleCardClick} />
         )}
         {currentCard === 2 && (
           <Card3_Veredicto key="card3" onClick={handleCardClick} />
@@ -99,17 +97,15 @@ function Card1_Analyzing({
       <h1 className="text-4xl font-black text-white mb-6 font-grotesk">
         ANALIZANDO A {nombre.toUpperCase()}...
       </h1>
-      <p className="text-xl text-[#2dbcfe] font-manrope">"{phrase}"</p>
+      <p className="text-xl text-[#2dbcfe] font-manrope">&quot;{phrase}&quot;</p>
       <p className="text-xs text-gray-500 mt-8">Click para continuar</p>
     </motion.div>
   );
 }
 
 function Card2_Data({
-  categoria,
   onClick,
 }: {
-  categoria: string;
   onClick: () => void;
 }) {
   const stat1 = DATA_STATS[Math.floor(Math.random() * DATA_STATS.length)];

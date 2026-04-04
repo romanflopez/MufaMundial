@@ -1,12 +1,14 @@
 // src/lib/segment-tracking.ts
 
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 /**
  * Initialize Segment analytics (called once in layout/app init).
  * Segment script should be in layout.tsx <head>.
  */
 export function initSegment() {
   if (typeof window !== "undefined" && (window as any).analytics) {
-    console.log("Segment initialized");
+    // Segment analytics ready
   }
 }
 

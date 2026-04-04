@@ -14,12 +14,6 @@ interface PosterCardProps {
   format: "9:16" | "1:1";
 }
 
-const EMOJIS: Record<string, string> = {
-  "AMULETO VIVIENTE": "✨",
-  "ESPECTADOR DE PALO": "😐",
-  "HELADERA SOCIAL": "❄️",
-  "KIRICOCHO TOTAL": "💀",
-};
 
 /**
  * Poster-style card that displays the mufa result.

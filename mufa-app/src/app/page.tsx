@@ -1,9 +1,7 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import confetti from "canvas-confetti";
-import html2canvas from "html2canvas-pro";
 
 import { generateMufaScore, getCategoryFromScore } from "@/lib/mufa-generator";
 import {
@@ -147,19 +145,6 @@ const CATEGORIAS = [
   },
 ];
 
-function getCategoria(porcentaje: number) {
-  return (
-    CATEGORIAS.find((c) => porcentaje >= c.min && porcentaje <= c.max) ??
-    CATEGORIAS[3]
-  );
-}
-
-// ─── SLIDE VARIANTS ──────────────────────────────────────
-const slideVariants = {
-  enter: { opacity: 0, x: 60 },
-  center: { opacity: 1, x: 0 },
-  exit: { opacity: 0, x: -60 },
-};
 
 /**
  * Result screen: Displays poster card, download, and share buttons.
@@ -184,7 +169,7 @@ function ResultScreen({
   const handleDownload = async () => {
     setIsDownloading(true);
     trackCardDownloaded(format);
-    await downloadCardAsImage(cardRef, format);
+    await downloadCardAsImage(cardRef);
     setIsDownloading(false);
   };
 
@@ -427,28 +412,6 @@ export default function MufometroPage() {
   const [mufaResult, setMufaResult] = useState<MufaResult | null>(null);
   const [squadMembers, setSquadMembers] = useState<SquadMember[]>([]);
 
-  // ─── CONFETTI ──────────────────────────────────────────
-  const fireConfetti = useCallback(() => {
-    const end = Date.now() + 3000;
-    const frame = () => {
-      confetti({
-        particleCount: 3,
-        angle: 60,
-        spread: 55,
-        origin: { x: 0 },
-        colors: ["#9fff88", "#2dbcfe", "#75aadb", "#ffffff"],
-      });
-      confetti({
-        particleCount: 3,
-        angle: 120,
-        spread: 55,
-        origin: { x: 1 },
-        colors: ["#9fff88", "#2dbcfe", "#75aadb", "#ffffff"],
-      });
-      if (Date.now() < end) requestAnimationFrame(frame);
-    };
-    frame();
-  }, []);
 
   // ─── MEDIR MUFA ────────────────────────────────────────
   const medirMufa = useCallback(async () => {
