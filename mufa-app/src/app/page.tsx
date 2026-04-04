@@ -456,15 +456,19 @@ export default function MufometroPage() {
   return (
     <div className="min-h-screen bg-background relative">
       {/* HEADER */}
-      <header className="sticky top-0 z-40 bg-black border-b border-[#262626]">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="font-black text-2xl font-grotesk">MUFAMUNDIAL</h1>
+      <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b-2 border-secondary">
+        <div className="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+          <h1 className="font-black text-xl font-grotesk tracking-tight">
+            <span className="text-secondary neon-glow-secondary">MUFA</span>
+            <span className="text-white">MUNDIAL</span>
+          </h1>
           {squadMembers.length > 0 && (
             <button
               onClick={() => setCurrentScreen("rejunte")}
-              className="text-[#2dbcfe] hover:text-[#9fff88] transition text-sm font-bold"
+              className="flex items-center gap-2 px-3 py-1.5 border border-secondary text-secondary text-sm font-bold font-grotesk hover:bg-secondary hover:text-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             >
-              👥 REJUNTE ({squadMembers.length}/11)
+              <span>👥</span>
+              <span>REJUNTE {squadMembers.length}/11</span>
             </button>
           )}
         </div>
