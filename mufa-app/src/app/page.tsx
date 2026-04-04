@@ -165,7 +165,6 @@ const slideVariants = {
 export default function MufometroPage() {
   const [screen, setScreen] = useState<Screen>("home");
   const [nombre, setNombre] = useState("");
-  const [fraseCarga, setFraseCarga] = useState(FRASES_CARGA[0]);
   const [porcentaje, setPorcentaje] = useState(0);
   const [squad, setSquad] = useState<SquadMember[]>([]);
   const [promedioGrupal, setPromedioGrupal] = useState(0);
@@ -209,32 +208,28 @@ export default function MufometroPage() {
   }, []);
 
   // ─── MEDIR MUFA ────────────────────────────────────────
-  const medirMufa = useCallback(() => {
-    if (!nombre.trim()) {
-      inputRef.current?.focus();
-      return;
-    }
+  const medirMufa = useCallback(async () => {
+    if (!nombre.trim()) return;
 
+    // Track event
+    trackMufaScanStarted(nombre);
+
+    // Use new semi-random generator
+    const score = generateMufaScore(nombre);
+    const categoria = getCategoryFromScore(score);
+
+    // Get the category data
+    const categoriaData = CATEGORIAS.find(c => c.nombre === categoria);
+    if (!categoriaData) return;
+
+    setPorcentaje(score);
     setScreen("loading");
 
-    let phraseIndex = 0;
-    const phraseInterval = setInterval(() => {
-      phraseIndex = (phraseIndex + 1) % FRASES_CARGA.length;
-      setFraseCarga(FRASES_CARGA[phraseIndex]);
-    }, 600);
-
+    // Simulate loading for 3 seconds
     setTimeout(() => {
-      clearInterval(phraseInterval);
-      const result = Math.floor(Math.random() * 101);
-      setPorcentaje(result);
       setScreen("result");
-
-      if (result <= 30) fireConfetti();
-      if (result > 80 && navigator.vibrate) {
-        navigator.vibrate([200, 100, 200, 100, 200]);
-      }
     }, 3000);
-  }, [nombre, fireConfetti]);
+  }, [nombre]);
 
   // ─── SQUAD ─────────────────────────────────────────────
   const addToSquad = useCallback(() => {
@@ -466,14 +461,14 @@ export default function MufometroPage() {
               {/* Rotating phrases */}
               <AnimatePresence mode="wait">
                 <motion.p
-                  key={fraseCarga}
+                  key="loading-phrase"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.25 }}
                   className="font-headline font-bold text-xs uppercase tracking-widest text-secondary text-center px-6 max-w-[300px]"
                 >
-                  {fraseCarga}
+                  {FRASES_CARGA[0]}
                 </motion.p>
               </AnimatePresence>
 
