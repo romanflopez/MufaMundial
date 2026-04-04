@@ -480,42 +480,95 @@ export default function MufometroPage() {
             key="home"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="flex items-center justify-center min-h-[calc(100vh-80px)]"
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.4 }}
+            className="relative flex flex-col items-center justify-center min-h-[calc(100vh-56px)] px-4 py-12 overflow-hidden"
           >
-            <div className="w-full max-w-md px-6">
-              <motion.div
-                initial={{ y: -20 }}
-                animate={{ y: 0 }}
-                transition={{ type: "spring", stiffness: 100 }}
-              >
-                <h2 className="text-5xl font-black font-grotesk text-center mb-4">
-                  MUFÓMETRO 2026
-                </h2>
-                <p className="text-center text-gray-400 mb-8 font-manrope">
-                  Descubrí si sos cábala o kiricocho para el Mundial
-                </p>
+            {/* Animated scan line */}
+            <div className="absolute inset-x-0 h-px bg-secondary/30 animate-scan-sweep pointer-events-none" />
 
-                <div className="bg-[#191919] p-6 border border-[#262626] rounded-none">
-                  <input
-                    type="text"
-                    value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value)}
-                    onKeyPress={(e) =>
-                      e.key === "Enter" && medirMufa()
-                    }
-                    placeholder="Ingresá un inputValue"
-                    className="w-full bg-black border border-[#2dbcfe] text-white px-4 py-3 mb-4 font-manrope placeholder:text-gray-600"
-                  />
-                  <button
-                    onClick={medirMufa}
-                    disabled={!inputValue.trim()}
-                    className="w-full bg-[#2dbcfe] text-black font-black py-3 hover:bg-[#9fff88] transition disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    ESCANEAR MUFA
-                  </button>
-                </div>
+            {/* Side accent stripes */}
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-secondary opacity-40" />
+            <div className="absolute right-0 top-0 bottom-0 w-1 bg-primary opacity-40" />
+
+            {/* Category color pills (decorative) */}
+            <div className="absolute top-6 left-0 right-0 flex justify-center gap-2 px-4">
+              {["#75aadb","#d4af37","#9fff88","#ff725e"].map((c) => (
+                <div key={c} style={{ background: c }} className="h-1 flex-1 max-w-[80px] opacity-60" />
+              ))}
+            </div>
+
+            <div className="w-full max-w-lg">
+              {/* Eyebrow */}
+              <p className="text-xs font-grotesk font-bold tracking-[0.3em] text-secondary mb-3 uppercase">
+                Mundial 2026 — Detector Oficial
+              </p>
+
+              {/* Headline */}
+              <motion.h2
+                initial={{ x: -30, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.1, type: "spring", stiffness: 120 }}
+                className="text-6xl sm:text-7xl font-black font-grotesk leading-none tracking-tight mb-2"
+              >
+                <span className="text-white block">MEDÍ TU</span>
+                <span className="text-primary neon-glow-primary block">MUFA</span>
+              </motion.h2>
+
+              {/* Subtitle */}
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.25 }}
+                className="text-on-surface-variant font-manrope text-sm mb-8 max-w-xs"
+              >
+                Descubrí si sos cábala o kiricocho para el Mundial
+              </motion.p>
+
+              {/* Form card - neon left stroke */}
+              <motion.div
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.3, type: "spring", stiffness: 100 }}
+                className="bg-surface-container border-l-4 border-secondary p-6"
+              >
+                <label className="block text-xs font-grotesk font-bold text-on-surface-variant tracking-widest mb-2">
+                  NOMBRE / APODO
+                </label>
+                <input
+                  type="text"
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && medirMufa()}
+                  placeholder="Ej: El Gordo Pereyra"
+                  className="w-full bg-background border-0 border-b-2 border-secondary text-white text-lg font-manrope px-0 py-2 mb-5 placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary transition-colors duration-200 caret-primary"
+                />
+                <button
+                  onClick={medirMufa}
+                  disabled={!inputValue.trim()}
+                  className="w-full bg-primary text-black font-black font-grotesk text-base py-4 tracking-wider uppercase btn-primary-3d hover:bg-secondary transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:transform-none"
+                >
+                  ESCANEAR MUFA ⚡
+                </button>
               </motion.div>
+
+              {/* Social proof */}
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                className="text-xs text-on-surface-variant font-manrope mt-3 text-center"
+              >
+                4 categorías de mufa · 100% pseudocientífico
+              </motion.p>
+            </div>
+
+            {/* Bottom ticker */}
+            <div className="absolute bottom-0 left-0 right-0 bg-tertiary/10 border-t border-tertiary/30 py-1.5 ticker-container">
+              <p className="animate-vuvuzela text-tertiary text-xs font-grotesk font-bold tracking-widest inline-block">
+                MUFA DETECTADA · KIRICOCHO ALERT · AMULETO ACTIVO · HELADERA SOCIAL · PELIGRO NACIONAL · &nbsp;
+                MUFA DETECTADA · KIRICOCHO ALERT · AMULETO ACTIVO · HELADERA SOCIAL · PELIGRO NACIONAL ·
+              </p>
             </div>
           </motion.div>
         )}
