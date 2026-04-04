@@ -21,8 +21,6 @@ import {
 } from "@/lib/share-utils";
 import { RevealSequence } from "@/components/RevealSequence";
 import { PosterCard } from "@/components/PosterCard";
-import { ResultScreen } from "@/components/ResultScreen";
-import { RejunteScreen } from "@/components/RejunteScreen";
 
 // ─── NEW TYPES ───────────────────────────────────────
 interface MufaResult {
@@ -162,6 +160,241 @@ const slideVariants = {
   center: { opacity: 1, x: 0 },
   exit: { opacity: 0, x: -60 },
 };
+
+/**
+ * Result screen: Displays poster card, download, and share buttons.
+ */
+function ResultScreen({
+  mufaResult,
+  onAnotherScan,
+  onRejunte,
+}: {
+  mufaResult: MufaResult;
+  onAnotherScan: () => void;
+  onRejunte: () => void;
+}) {
+  const [format, setFormat] = useState<"9:16" | "1:1">("9:16");
+  const [isDownloading, setIsDownloading] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const handleDownload = async () => {
+    setIsDownloading(true);
+    trackCardDownloaded(format);
+    await downloadCardAsImage(cardRef, format);
+    setIsDownloading(false);
+  };
+
+  const handleShareWhatsApp = () => {
+    trackShareClicked("whatsapp");
+    shareToWhatsApp(mufaResult.nombre, mufaResult.categoria);
+  };
+
+  const handleShareTwitter = () => {
+    trackShareClicked("twitter");
+    shareToTwitter(mufaResult.categoria);
+  };
+
+  const handleShareInstagram = () => {
+    trackShareClicked("instagram");
+    shareToInstagram();
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] py-8"
+    >
+      <div className="flex flex-col items-center gap-8">
+        {/* POSTER CARD */}
+        <PosterCard
+          ref={cardRef}
+          nombre={mufaResult.nombre}
+          score={mufaResult.score}
+          categoria={mufaResult.categoria}
+          frase={mufaResult.frase}
+          colorHex={mufaResult.colorHex}
+          emoji={mufaResult.categoria === "AMULETO VIVIENTE" ? "✨" :
+                  mufaResult.categoria === "ESPECTADOR DE PALO" ? "😐" :
+                  mufaResult.categoria === "HELADERA SOCIAL" ? "❄️" : "💀"}
+          format={format}
+        />
+
+        {/* FORMAT TOGGLE */}
+        <div className="flex gap-4">
+          <button
+            onClick={() => setFormat("9:16")}
+            className={`px-4 py-2 text-sm font-bold transition ${
+              format === "9:16"
+                ? "bg-[#2dbcfe] text-black"
+                : "bg-[#191919] text-gray-400 hover:text-white"
+            }`}
+          >
+            9:16 (Stories)
+          </button>
+          <button
+            onClick={() => setFormat("1:1")}
+            className={`px-4 py-2 text-sm font-bold transition ${
+              format === "1:1"
+                ? "bg-[#2dbcfe] text-black"
+                : "bg-[#191919] text-gray-400 hover:text-white"
+            }`}
+          >
+            1:1 (Square)
+          </button>
+        </div>
+
+        {/* ACTION BUTTONS */}
+        <div className="flex flex-wrap gap-4 justify-center max-w-lg">
+          <button
+            onClick={handleDownload}
+            disabled={isDownloading}
+            className="px-6 py-3 bg-[#9fff88] text-black font-bold hover:bg-[#2dbcfe] transition disabled:opacity-50"
+          >
+            {isDownloading ? "DESCARGANDO..." : "DESCARGAR"}
+          </button>
+          <button
+            onClick={handleShareWhatsApp}
+            className="px-6 py-3 bg-[#25D366] text-white font-bold hover:brightness-110 transition"
+          >
+            WHATSAPP
+          </button>
+          <button
+            onClick={handleShareTwitter}
+            className="px-6 py-3 bg-[#1DA1F2] text-white font-bold hover:brightness-110 transition"
+          >
+            TWITTER
+          </button>
+          <button
+            onClick={handleShareInstagram}
+            className="px-6 py-3 bg-gradient-to-r from-[#f58529] to-[#dd2a7b] text-white font-bold hover:brightness-110 transition"
+          >
+            INSTAGRAM
+          </button>
+        </div>
+
+        {/* NAVIGATION BUTTONS */}
+        <div className="flex flex-wrap gap-4 justify-center mt-4">
+          <button
+            onClick={onAnotherScan}
+            className="px-6 py-3 border border-[#2dbcfe] text-[#2dbcfe] font-bold hover:bg-[#2dbcfe] hover:text-black transition"
+          >
+            ESCANEAR OTRO
+          </button>
+          <button
+            onClick={onRejunte}
+            className="px-6 py-3 border border-[#9fff88] text-[#9fff88] font-bold hover:bg-[#9fff88] hover:text-black transition"
+          >
+            VER REJUNTE
+          </button>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+/**
+ * Rejunte (Squad) screen: Shows all scanned people and group average.
+ */
+function RejunteScreen({
+  squadMembers,
+  onBack,
+  onAddMore,
+  onRemove,
+}: {
+  squadMembers: SquadMember[];
+  onBack: () => void;
+  onAddMore: () => void;
+  onRemove: (id: string) => void;
+}) {
+  const groupAverage = Math.round(
+    squadMembers.reduce((sum, m) => sum + m.porcentaje, 0) / squadMembers.length
+  );
+  const isDangerous = groupAverage > 70;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="min-h-[calc(100vh-80px)] py-8"
+    >
+      <div className="max-w-2xl mx-auto px-4">
+        <h1 className="text-4xl font-black font-grotesk mb-8">REJUNTE</h1>
+
+        {/* GROUP AVERAGE */}
+        <motion.div
+          animate={{
+            scale: isDangerous ? [1, 1.05, 1] : 1,
+          }}
+          transition={{ duration: 0.5, repeat: isDangerous ? Infinity : 0 }}
+          className={`p-6 mb-8 border-4 ${
+            isDangerous
+              ? "border-[#ff725e] bg-[#ff725e] bg-opacity-10"
+              : "border-[#9fff88] bg-[#9fff88] bg-opacity-10"
+          }`}
+        >
+          <p className="text-gray-400 mb-2">MUFA GRUPAL</p>
+          <p className={`text-5xl font-black font-grotesk ${
+            isDangerous ? "text-[#ff725e]" : "text-[#9fff88]"
+          }`}>
+            {groupAverage}%
+          </p>
+          {isDangerous && (
+            <p className="text-[#ff725e] font-bold mt-2">
+              🚨 ESTE GRUPO ES PELIGROSO 🚨
+            </p>
+          )}
+        </motion.div>
+
+        {/* SQUAD MEMBERS */}
+        <div className="grid gap-4 mb-8">
+          {squadMembers.map((member) => (
+            <motion.div
+              key={member.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-[#191919] border border-[#262626] p-4 flex justify-between items-center"
+            >
+              <div>
+                <p className="text-white font-bold">{member.nombre}</p>
+                <p className="text-gray-400 text-sm">{member.categoria}</p>
+              </div>
+              <div className="flex items-center gap-4">
+                <p className="text-2xl font-black font-grotesk text-[#2dbcfe]">
+                  {member.porcentaje}%
+                </p>
+                <button
+                  onClick={() => onRemove(member.id)}
+                  className="text-gray-600 hover:text-[#ff725e] transition"
+                >
+                  ✕
+                </button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* BUTTONS */}
+        <div className="flex gap-4">
+          <button
+            onClick={onAddMore}
+            className="flex-1 px-6 py-3 bg-[#2dbcfe] text-black font-bold hover:bg-[#9fff88] transition"
+          >
+            AGREGAR MÁS
+          </button>
+          <button
+            onClick={onBack}
+            className="flex-1 px-6 py-3 border border-[#2dbcfe] text-[#2dbcfe] font-bold hover:bg-[#2dbcfe] hover:text-black transition"
+          >
+            VOLVER
+          </button>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
 // ─── MAIN COMPONENT ─────────────────────────────────────
 export default function MufometroPage() {
