@@ -37,7 +37,7 @@ type Screen = "home" | "loading" | "reveal" | "result" | "rejunte";
 
 interface SquadMember {
   id: string;
-  inputValue: string;
+  nombre: string;
   porcentaje: number;
   categoria: string;
   timestamp: number;
