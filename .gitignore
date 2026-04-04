@@ -1,0 +1,20 @@
+# Worktree directories
+.worktrees/
+worktrees/
+
+# Dependencies
+node_modules/
+.env.local
+.env.*.local
+
+# Build
+.next/
+out/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
